@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imanol & Gabri</title>
+<meta name="description" content="Una línea que no se cierra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PALETA — cámbiala aquí si quieres otros colores
+   ============================================================ */
+:root{
+  --papel:   #F1EDF2;   /* fondo, lila muy pálido */
+  --papel-2: #E3DCE8;   /* bloques, burbujas */
+  --tinta:   #221C33;   /* texto principal */
+  --suave:   #6B6280;   /* texto secundario, fechas */
+  --rosa:    #C4677C;   /* acento: la relación */
+  --azul:    #4E6E9E;   /* acento: la época de las apps */
+
+  --linea-x: 152px;     /* posición de la línea vertical en escritorio */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"Karla", system-ui, -apple-system, sans-serif;
+  font-weight:300;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.envoltura{max-width:820px;margin:0 auto;padding:0 28px}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+.portada{padding:22vh 0 16vh}
+.portada .eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--suave);margin:0 0 28px;
+}
+.portada h1{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(44px,9vw,86px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:0 0 32px;
+}
+.portada h1 em{font-style:italic;color:var(--rosa)}
+.portada .entradilla{max-width:46ch;color:var(--suave);font-size:18px;margin:0 0 44px}
+.cita{
+  border-left:2px solid var(--rosa);
+  padding-left:22px;margin:0;
+  max-width:44ch;
+}
+.cita p{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:20px;line-height:1.5;margin:0 0 10px}
+.cita footer{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--suave);text-transform:uppercase}
+
+/* ============================================================
+   LÍNEA DE TIEMPO
+   ============================================================ */
+.entrada{
+  position:relative;
+  padding-left:calc(var(--linea-x) + 40px);
+  padding-bottom:76px;
+}
+/* el hilo vertical */
+.entrada::before{
+  content:"";position:absolute;left:var(--linea-x);top:6px;
+  width:2px;height:100%;
+  background:var(--rosa);
+}
+/* época de las apps: hilo de puntos, todavía no es nada firme */
+.entrada[data-tipo="app"]::before{
+  background:repeating-linear-gradient(to bottom,var(--azul) 0 4px,transparent 4px 10px);
+}
+/* el último bloque: el hilo no termina, se desvanece */
+.entrada[data-tipo="abierto"]::before{
+  background:linear-gradient(to bottom,var(--rosa),rgba(196,103,124,0));
+  height:100%;
+}
+/* el punto */
+.entrada::after{
+  content:"";position:absolute;left:var(--linea-x);top:6px;
+  width:11px;height:11px;border-radius:50%;
+  transform:translateX(-4.5px);
+  background:var(--rosa);
+  box-shadow:0 0 0 5px var(--papel);
+}
+.entrada[data-tipo="app"]::after{background:var(--azul)}
+.entrada[data-tipo="abierto"]::after{
+  background:var(--papel);border:2px solid var(--rosa);
+}
+
+.fecha{
+  position:absolute;left:0;top:0;width:var(--linea-x);
+  padding-right:34px;text-align:right;
+  font-family:"JetBrains Mono",monospace;font-weight:500;
+  font-size:12px;letter-spacing:.06em;color:var(--suave);
+  line-height:1.5;
+}
+.fecha span{display:block;font-weight:300;font-size:11px;opacity:.75}
+
+.entrada h2{
+  font-family:"Bodoni Moda",Georgia,serif;font-weight:400;
+  font-size:29px;line-height:1.2;letter-spacing:-.01em;
+  margin:-6px 0 14px;
+}
+.entrada p{margin:0 0 16px;max-width:58ch}
+.entrada p:last-child{margin-bottom:0}
+
+/* tarjetas de app */
+.app{
+  display:inline-flex;align-items:center;gap:12px;
+  border:1px dashed var(--azul);border-radius:14px;
+  padding:12px 18px;margin-bottom:18px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--azul);
+}
+.app b{font-weight:500}
+
+/* mensajes / burbujas */
+.mensaje{
+  background:var(--papel-2);
+  padding:13px 18px;margin:0 0 10px;
+  max-width:34ch;font-size:16px;
+  border-radius:18px 18px 18px 4px;
+}
+.mensaje.mio{
+  background:var(--rosa);color:#fff;
+  margin-left:auto;border-radius:18px 18px 4px 18px;
+}
+.mensaje small{
+  display:block;margin-top:5px;
+  font-family:"JetBrains Mono",monospace;font-size:10px;
+  opacity:.6;letter-spacing:.05em;
+}
+
+/* fotos */
+.fotos{display:grid;gap:10px;margin:20px 0 0}
+.fotos.dos{grid-template-columns:1fr 1fr}
+.fotos.tres{grid-template-columns:repeat(3,1fr)}
+.fotos img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  border-radius:4px;aspect-ratio:4/5;
+  background:var(--papel-2);
+}
+.fotos.una img{aspect-ratio:3/2}
+figure{margin:20px 0 0}
+figcaption{
+  font-family:"JetBrains Mono",monospace;font-size:11px;
+  color:var(--suave);margin-top:9px;letter-spacing:.03em;
+}
+
+/* audio */
+.audio{margin:20px 0 0;max-width:420px}
+.audio label{
+  display:block;font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--suave);margin-bottom:9px;
+}
+.audio audio{width:100%}
+
+/* la carta, plegada */
+details{margin:22px 0 0;max-width:58ch}
+summary{
+  cursor:pointer;font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rosa);padding:11px 0;
+  border-top:1px solid var(--papel-2);border-bottom:1px solid var(--papel-2);
+}
+summary::marker{content:""}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";font-weight:500}
+details[open] summary::after{content:" −"}
+.carta{
+  padding:26px 0 4px;font-size:16px;line-height:1.75;
+  color:var(--tinta);white-space:pre-line;
+}
+
+/* ============================================================
+   LA PUERTA (final)
+   ============================================================ */
+.puerta{padding:8vh 0 18vh;max-width:52ch}
+.puerta h2{
+  font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic;
+  font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 22px;
+}
+.puerta p{color:var(--suave);margin:0 0 30px}
+.boton{
+  display:inline-block;text-decoration:none;
+  background:var(--tinta);color:var(--papel);
+  padding:17px 32px;border-radius:2px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:background .25s ease;
+}
+.boton:hover,.boton:focus-visible{background:var(--rosa)}
+.nota{
+  font-size:13px;color:var(--suave);margin-top:22px;max-width:40ch;
+  font-style:italic;
+}
+footer.pie{
+  border-top:1px solid var(--papel-2);
+  padding:34px 0 60px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;
+  letter-spacing:.1em;color:var(--suave);
+}
+
+/* accesibilidad */
+a:focus-visible,summary:focus-visible{outline:2px solid var(--rosa);outline-offset:4px}
+
+/* aparición al hacer scroll */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rev.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rev{opacity:1;transform:none;transition:none}
+}
+
+/* móvil */
+@media (max-width:720px){
+  :root{--linea-x:4px}
+  body{font-size:16px}
+  .envoltura{padding:0 22px}
+  .entrada{padding-left:30px;padding-bottom:62px}
+  .fecha{position:static;width:auto;text-align:left;padding:0;margin-bottom:9px}
+  .fecha span{display:inline;margin-left:10px}
+  .entrada h2{font-size:25px;margin-top:0}
+  .fotos.tres{grid-template-columns:1fr 1fr}
+  .mensaje{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<header class="portada envoltura">
+  <p class="eyebrow">Marzo — Julio 2025</p>
+  <h1>Aquí no se<br>acaba, <em>solo se<br>queda quieto</em>.</h1>
+  <p class="entradilla">Todo lo que fuimos, guardado en el orden en que pasó. Empieza en una aplicación y termina sin punto final, porque ninguno de los dos lo hemos puesto.</p>
+  <blockquote class="cita">
+    <p>It was worth it, I would do it again.<br>Can we still love on each other?</p>
+    <footer>SZA — Awkward</footer>
+  </blockquote>
+</header>
+
+<!-- ============================================================
+     LÍNEA DE TIEMPO — se genera sola desde la lista de abajo
+     ============================================================ -->
+<main class="envoltura" id="linea"></main>
+
+<!-- ============================================================
+     LA PUERTA
+     ============================================================ -->
+<section class="puerta envoltura">
+  <h2>Si algún día vuelves a esta página</h2>
+  <p>Este botón escribe un mensaje muy corto y lo envía a los dos a la vez. No dice nada más que eso: que has estado aquí. Sin explicaciones, sin obligación de contestar.</p>
+  <a class="boton" id="puerta-boton" href="#">Sigo aquí</a>
+  <p class="nota">Que exista este botón no significa que haya que pulsarlo. Esta página vale igual si nadie lo hace nunca.</p>
+</section>
+
+<footer class="pie envoltura">
+  Hecho por Imanol · Para Gabri
+</footer>
+
+<script>
+/* ================================================================
+   1. LOS DOS CORREOS  ←  RELLENA ESTO
+   ================================================================ */
+const MI_CORREO  = "tucorreo@ejemplo.com";
+const SU_CORREO  = "sucorreo@ejemplo.com";
+const ASUNTO     = "Sigo aquí";
+const CUERPO     = "He vuelto a abrir nuestra página.\n\nSigo aquí.";
+
+/* ================================================================
+   2. LOS RECUERDOS  ←  EDITA, AÑADE O BORRA BLOQUES AQUÍ
+   ------------------------------------------------------------
+   Campos disponibles (todos opcionales menos titulo):
+     fecha      texto grande de la fecha
+     nota       texto pequeño debajo de la fecha
+     titulo     el título del recuerdo
+     tipo       "app" | "recuerdo" | "abierto"
+     app        nombre de la aplicación (solo para tipo "app")
+     texto      uno o varios párrafos, en una lista
+     mensajes   burbujas de chat: {de:"mio"|"suyo", texto:"…", hora:"…"}
+     fotos      lista de rutas: ["fotos/loquesea.jpg", …]
+     pie        texto pequeño bajo las fotos
+     audio      ruta de un audio: "audios/loquesea.m4a"
+     audioNota  etiqueta del audio
+     plegado    {titulo:"…", texto:`…`}  para textos largos
+   ================================================================ */
+const RECUERDOS = [
+
+  {
+    tipo:"app",
+    fecha:"Antes",
+    nota:"sin fecha exacta",
+    app:"Hinge",
+    titulo:"Un perfil entre muchos",
+    texto:[
+      "Aquí no pasó nada todavía. Solo unas fotos, unas respuestas y la posibilidad de que dos personas que no se conocen acaben queriéndose. Lo pongo el primero porque es donde empieza de verdad."
+    ]
+    // ESCRIBE AQUÍ: qué te llamó la atención de su perfil, qué pusiste tú.
+  },
+
+  {
+    tipo:"app",
+    fecha:"Después",
+    nota:"la segunda vez",
+    app:"Tinder",
+    titulo:"Otra vez tú",
+    texto:[
+      "Y volviste a aparecer. Dos aplicaciones distintas para llegar a la misma persona: eso ya debería habernos dicho algo."
+    ]
+    // ESCRIBE AQUÍ: cómo fue el match, cuál fue el primer mensaje.
+    // Si guardas la captura, ponla en fotos: ["fotos/tinder.png"]
+    // Y si te acuerdas de los primeros mensajes, úsalos abajo así:
+    // mensajes:[
+    //   {de:"suyo", texto:"…", hora:"23:14"},
+    //   {de:"mio",  texto:"…", hora:"23:21"}
+    // ]
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"13 de marzo",
+    nota:"el primer día",
+    titulo:"La primera vez, en persona",
+    texto:[
+      "ESCRIBE AQUÍ: dónde quedasteis, cómo ibas vestido, de qué hablasteis, en qué momento supiste que querías volver a verle."
+    ],
+    fotos:["fotos/13-marzo.jpg"],
+    pie:"13.03 — cámbiame o bórrame"
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"Primavera",
+    nota:"cambia la fecha",
+    titulo:"Virtudes",
+    texto:[
+      "El picnic. ESCRIBE AQUÍ: qué llevasteis, cuánto tiempo estuvisteis, qué se veía desde allí."
+    ],
+    fotos:["fotos/virtudes-1.jpg","fotos/virtudes-2.jpg"],
+    pie:"Jardim das Virtudes"
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"Cambia la fecha",
+    titulo:"Las compras y los nuggets",
+    texto:[
+      "Las cosas pequeñas, que son las que de verdad se echan de menos. ESCRIBE AQUÍ."
+    ],
+    fotos:["fotos/nuggets.jpg"]
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"Cambia la fecha",
+    titulo:"La nevera pitando",
+    texto:[
+      "La puerta mal cerrada y ese pitido. Es de las cosas más tontas que nos pasaron y es la que más veces me viene a la cabeza."
+    ]
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"Julio",
+    nota:"pon el día",
+    titulo:"Dormido con TikTok puesto",
+    texto:[
+      "Tengo el vídeo. No lo voy a borrar."
+    ],
+    // Si lo subes: fotos:["fotos/tiktok.jpg"]  o pon el vídeo aparte.
+    audio:"audios/nota.m4a",
+    audioNota:"Un audio suyo"
+    // Borra las dos líneas de arriba si todavía no tienes audios.
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"Cambia la fecha",
+    nota:"el último",
+    titulo:"El último fin de semana",
+    texto:[
+      "Pagaría por volver a ese fin de semana. ESCRIBE AQUÍ qué hicisteis, sin saber que era el último."
+    ],
+    fotos:["fotos/ultimo-1.jpg","fotos/ultimo-2.jpg","fotos/ultimo-3.jpg"]
+  },
+
+  {
+    tipo:"recuerdo",
+    fecha:"24 de julio",
+    nota:"la carta",
+    titulo:"Lloramos, nos reímos, nos besamos",
+    texto:[
+      "Te leí esto. No sé si alguna vez había dicho tantas cosas verdaderas seguidas."
+    ],
+    plegado:{
+      titulo:"Leer la carta entera",
+      texto:`Querido Gabriele,
+
+PEGA AQUÍ LA CARTA TAL Y COMO SE LA LEÍSTE. Puedes dejarla en inglés o traducirla, como prefieras. Los saltos de línea se respetan solos.
+
+Con cariño,
+tu pulcino, Imanol`
+    }
+  },
+
+  {
+    tipo:"abierto",
+    fecha:"Hoy",
+    nota:"y mañana",
+    titulo:"Sin fecha",
+    texto:[
+      "Este bloque no tiene día porque todavía no ha pasado. Lo dejo aquí abierto por si algún día hay algo que escribir dentro."
+    ]
+  }
+
+];
+
+/* ================================================================
+   3. A PARTIR DE AQUÍ NO HACE FALTA TOCAR NADA
+   ================================================================ */
+const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const html = RECUERDOS.map(r => {
+  const tipo = r.tipo || "recuerdo";
+  let dentro = "";
+
+  if (r.app) dentro += `<div class="app"><b>${esc(r.app)}</b> · donde empezó</div>`;
+  dentro += `<h2>${esc(r.titulo)}</h2>`;
+  if (r.texto) dentro += r.texto.map(p => `<p>${esc(p)}</p>`).join("");
+
+  if (r.mensajes) dentro += r.mensajes.map(m =>
+    `<div class="mensaje ${m.de === "mio" ? "mio" : ""}">${esc(m.texto)}${m.hora ? `<small>${esc(m.hora)}</small>` : ""}</div>`
+  ).join("");
+
+  if (r.fotos && r.fotos.length) {
+    const cuantas = ["","una","dos","tres"][Math.min(r.fotos.length,3)] || "tres";
+    const imgs = r.fotos.map(f =>
+      `<img src="${esc(f)}" alt="" loading="lazy" onerror="this.closest('figure,.fotos').style.display='none'">`
+    ).join("");
+    dentro += r.pie
+      ? `<figure><div class="fotos ${cuantas}">${imgs}</div><figcaption>${esc(r.pie)}</figcaption></figure>`
+      : `<div class="fotos ${cuantas}">${imgs}</div>`;
+  }
+
+  if (r.audio) dentro +=
+    `<div class="audio"><label>${esc(r.audioNota || "Audio")}</label>
+     <audio controls preload="none" src="${esc(r.audio)}"></audio></div>`;
+
+  if (r.plegado) dentro +=
+    `<details><summary>${esc(r.plegado.titulo)}</summary>
+     <div class="carta">${esc(r.plegado.texto)}</div></details>`;
+
+  const fecha = r.fecha
+    ? `<div class="fecha">${esc(r.fecha)}${r.nota ? `<span>${esc(r.nota)}</span>` : ""}</div>`
+    : "";
+
+  return `<article class="entrada rev" data-tipo="${tipo}">${fecha}${dentro}</article>`;
+}).join("");
+
+document.getElementById("linea").innerHTML = html;
+
+/* el botón de la puerta */
+document.getElementById("puerta-boton").href =
+  `mailto:${SU_CORREO}?cc=${MI_CORREO}&subject=${encodeURIComponent(ASUNTO)}&body=${encodeURIComponent(CUERPO)}`;
+
+/* aparición suave */
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rev").forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll(".rev").forEach(el => el.classList.add("visible"));
+}
+</script>
+
+</body>
+</html>
